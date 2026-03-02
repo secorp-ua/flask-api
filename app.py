@@ -21,6 +21,14 @@ def environment():
         "node": "20.x",
         "developer": "o.harbarchuk"
     })
-    
+
+@app.route('/api/info')
+def api_info():
+    return jsonify({
+        "name": "QuizMaster",
+        "description": "info інформація",
+        "maintainer": "o.harbarchuk"
+    })
+
 if __name__ == '__main__':
 app.run(host='0.0.0.0', port=5000)
