@@ -12,5 +12,15 @@ return jsonify({
 @app.route('/health')
 def health():
 return jsonify({"status": "healthy"})
+
+@app.route('/api/environment')
+def environment():
+    return jsonify({
+        "app": "QuizMaster",
+        "env": "development",
+        "node": "20.x",
+        "developer": "o.harbarchuk"
+    })
+    
 if __name__ == '__main__':
 app.run(host='0.0.0.0', port=5000)
