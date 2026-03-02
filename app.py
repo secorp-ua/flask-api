@@ -1,5 +1,11 @@
 from flask import Flask, jsonify
 app = Flask(__name__)
+
+@app.before_request
+def log_request():
+    from flask import request
+    print(f"{request.method} {request.path}")
+    
 @app.route('/')
 def hello():
 return jsonify({"message": "Hello, DevOps!"})
